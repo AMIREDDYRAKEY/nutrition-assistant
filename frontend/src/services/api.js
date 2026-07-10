@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API = axios.create({ baseURL: '/api' });
+const API = axios.create({ baseURL: 'https://nutrition-assistant-sbu9.onrender.com/api' });
 
 // Attach JWT token to every request
 API.interceptors.request.use((config) => {
