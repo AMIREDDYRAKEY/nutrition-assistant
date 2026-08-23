@@ -2,6 +2,12 @@ import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import connectDB from './config/db.js';
+import authRoutes from './routes/auth.js';
+import foodRoutes from './routes/foods.js';
+import mealRoutes from './routes/meals.js';
+import mealPlanRoutes from './routes/mealplans.js';
+import dashboardRoutes from './routes/dashboard.js';
+import suggestionRoutes from './routes/suggestionRoute.js';
 
 // Connect to MongoDB
 connectDB();
@@ -12,13 +18,6 @@ const app = express();
 app.use(cors({ origin: ['http://localhost:5173', 'http://localhost:3000'], credentials: true }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-
-import authRoutes from './routes/auth.js';
-import foodRoutes from './routes/foods.js';
-import mealRoutes from './routes/meals.js';
-import mealPlanRoutes from './routes/mealplans.js';
-import dashboardRoutes from './routes/dashboard.js';
-import suggestionRoutes from './routes/suggestionRoute.js';
 
 // Routes
 app.use('/api/auth', authRoutes);

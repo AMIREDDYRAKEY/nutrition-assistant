@@ -28,6 +28,16 @@ router.get('/', async (req, res) => {
   }
 });
 
+// @route GET /api/foods/categories/list  (must be BEFORE /:id)
+router.get('/categories/list', async (req, res) => {
+  try {
+    const categories = await Food.distinct('category');
+    res.json(categories);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
 // @route GET /api/foods/:id
 router.get('/:id', async (req, res) => {
   try {
@@ -44,16 +54,6 @@ router.post('/', protect, async (req, res) => {
   try {
     const food = await Food.create(req.body);
     res.status(201).json(food);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-});
-
-// @route GET /api/foods/categories/list
-router.get('/categories/list', async (req, res) => {
-  try {
-    const categories = await Food.distinct('category');
-    res.json(categories);
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
