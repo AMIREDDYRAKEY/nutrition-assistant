@@ -1,6 +1,12 @@
 import axios from 'axios';
 
-const API = axios.create({ baseURL: import.meta.env.VITE_API_URL || '/api' });
+const getBaseURL = () => {
+  if (import.meta.env.VITE_API_URL) return import.meta.env.VITE_API_URL;
+  if (import.meta.env.DEV) return '/api';
+  return 'https://nutrition-assistant-sbu9.onrender.com/api';
+};
+
+const API = axios.create({ baseURL: getBaseURL() });
 
 // Attach JWT token to every request
 API.interceptors.request.use((config) => {
