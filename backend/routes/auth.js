@@ -4,14 +4,19 @@ import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
 import {  protect  } from '../middleware/auth.js';
 
-const generateToken = (id) => jwt.sign({ id }, process.env.JWT_SECRET, { expiresIn: '30d' });
+const generateToken = (id) =>
+  jwt.sign({ id }, process.env.JWT_SECRET || 'nutriguide_jwt_secret_key_2026', { expiresIn: '30d' });
 
 // @route POST /api/auth/register
 router.post('/register', async (req, res) => {
   try {
     const { name, email, password, age, gender, weight, height, goal, activityLevel } = req.body;
+    if (!email || !password || !name) {
+      return res.status(400).json({ message: 'Name, email, and password are required' });
+    }
 
-    const userExists = await User.findOne({ email });
+    const cleanEmail = email.trim().toLowerCase();
+    const userExists = await User.findOne({ email: cleanEmail });
     if (userExists) return res.status(400).json({ message: 'User already exists' });
 
     // Calculate default calorie target based on basic info
@@ -31,17 +36,32 @@ router.post('/register', async (req, res) => {
     }
 
     const user = await User.create({
-      name, email, password, age, gender, weight, height, goal,
-      activityLevel, dailyCalorieTarget,
+      name,
+      email: cleanEmail,
+      password,
+      age,
+      gender,
+      weight,
+      height,
+      goal,
+      activityLevel,
+      dailyCalorieTarget,
     });
 
     res.status(201).json({
       _id: user._id,
       name: user.name,
       email: user.email,
+      age: user.age,
+      gender: user.gender,
+      weight: user.weight,
+      height: user.height,
+      activityLevel: user.activityLevel,
       goal: user.goal,
       dailyCalorieTarget: user.dailyCalorieTarget,
       macroTargets: user.macroTargets,
+      dietaryRestrictions: user.dietaryRestrictions,
+      avatar: user.avatar,
       token: generateToken(user._id),
     });
   } catch (error) {
@@ -53,17 +73,28 @@ router.post('/register', async (req, res) => {
 router.post('/login', async (req, res) => {
   try {
     const { email, password } = req.body;
-    const user = await User.findOne({ email });
+    if (!email || !password) {
+      return res.status(400).json({ message: 'Email and password are required' });
+    }
+
+    const cleanEmail = email.trim().toLowerCase();
+    const user = await User.findOne({ email: cleanEmail });
 
     if (user && (await user.matchPassword(password))) {
       res.json({
         _id: user._id,
         name: user.name,
         email: user.email,
+        age: user.age,
+        gender: user.gender,
+        weight: user.weight,
+        height: user.height,
+        activityLevel: user.activityLevel,
         goal: user.goal,
         dailyCalorieTarget: user.dailyCalorieTarget,
         macroTargets: user.macroTargets,
         dietaryRestrictions: user.dietaryRestrictions,
+        avatar: user.avatar,
         token: generateToken(user._id),
       });
     } else {

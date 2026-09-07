@@ -15,13 +15,14 @@ const Login = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!email || !password) {
+    const cleanEmail = email.trim().toLowerCase();
+    if (!cleanEmail || !password) {
       toast.error('Please fill in all fields');
       return;
     }
     setLoading(true);
     try {
-      await login(email, password);
+      await login(cleanEmail, password);
       toast.success('Welcome back! 🌿');
       navigate('/dashboard');
     } catch (err) {

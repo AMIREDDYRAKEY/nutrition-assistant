@@ -62,8 +62,8 @@ const Register = () => {
     setLoading(true);
     try {
       await register({
-        name,
-        email,
+        name: name.trim(),
+        email: email.trim().toLowerCase(),
         password,
         age: Number(age),
         gender,
