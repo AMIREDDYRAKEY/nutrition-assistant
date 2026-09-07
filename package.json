@@ -1,13 +1,14 @@
 {
   "name": "smartbridge",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Nutrition Assistant Web App",
+  "main": "backend/server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "cd frontend && npm install && npm run build",
+    "start": "cd backend && npm start",
+    "dev": "concurrently \"cd backend && npm run dev\" \"cd frontend && npm run dev\""
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
-  "type": "commonjs"
+  "license": "ISC"
 }
